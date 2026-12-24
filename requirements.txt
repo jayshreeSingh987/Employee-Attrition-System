@@ -1,0 +1,26 @@
+# Data Analysis
+pandas
+numpy
+
+# Data Visualization
+matplotlib
+seaborn
+plotly
+
+# Machine Learning
+scikit-learn
+joblib
+
+# Dashboard
+streamlit
+
+# Excel and PDF Reports
+openpyxl
+reportlab
+
+# Jupyter Notebook
+jupyter
+ipykernel
+
+# Testing
+pytest
