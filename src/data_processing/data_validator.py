@@ -47,8 +47,8 @@ TIME_RULES = [
 ]
 
 
-def validate_data(data: pd.DataFrame) -> dict:
-    """Return issue counts by field or rule without changing the input."""
+def validate_data(data: pd.DataFrame, *, issue_masks: dict | None = None) -> dict:
+    """Return counts and optionally collect row flags for the cleaner."""
     report = {
         "Rows": len(data),
         "Columns": len(data.columns),
@@ -71,6 +71,8 @@ def validate_data(data: pd.DataFrame) -> dict:
         count = int(mask.sum())
         if count:
             report[group][field] = count
+            if issue_masks is not None:
+                issue_masks[f"{group}: {field}"] = mask.fillna(False)
 
     numbers = {}
     for name, series in data.items():
