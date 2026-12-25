@@ -3,6 +3,8 @@ import pandas as pd
 import streamlit as st
 
 from dashboard.data import breakdown, parse_upload, subset, summary_csv
+from dashboard.evidence import report_source
+from src.reports import pdf_bytes
 from dashboard.ui import donut, download, metrics, rates, title
 from src.data_processing.data_cleaner import clean_data
 from src.eda.run_eda import VIEWS
@@ -19,12 +21,12 @@ def filters(data):
     if filtered.empty:
         st.info("No records match this combination. Change either filter.")
         st.stop()
-    return filtered
+    return filtered, f"{dept} / Overtime: {overtime}"
 
 
 def overview(data):
     title("Workforce overview", "Explore who stayed and who left in the selected snapshot.")
-    df = filters(data)
+    df, scope = filters(data)
     n = len(df)
     left = int(df.Attrition.eq("Yes").sum())
     metrics(("Employees", f"{n:,}"), ("Departures", f"{left:,}"),
@@ -48,11 +50,13 @@ def overview(data):
         else:
             st.caption("Select all schedules to compare both overtime groups.")
         download("Export filtered summary", summary_csv(df), "filtered_summary.csv")
+        download("Filtered summary · PDF", pdf_bytes(df, source=f"{report_source()} / {scope}"),
+                 "filtered_summary.pdf")
 
 
 def insights(data):
     title("Attrition insights", "Compare rates within groups. Smaller groups have less stable percentages.")
-    df = filters(data)
+    df, _ = filters(data)
     with st.container(border=True):
         field = st.selectbox("Compare by", list(DIMENSIONS), format_func=DIMENSIONS.get)
         table = breakdown(df, field)

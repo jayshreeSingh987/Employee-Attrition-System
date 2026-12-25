@@ -13,7 +13,8 @@ def title(text, note):
 def download(label, data, name, key=None):
     if hasattr(data, "to_csv"):
         data = data.to_csv(index=False).encode("utf-8-sig")
-    st.download_button(label, data, name, "text/html" if name.endswith("html") else "text/csv",
+    mime = {"pdf": "application/pdf", "html": "text/html", "csv": "text/csv"}
+    st.download_button(label, data, name, mime[name.rsplit(".", 1)[-1]],
                        key=key, on_click="ignore", icon=":material/download:")
 
 

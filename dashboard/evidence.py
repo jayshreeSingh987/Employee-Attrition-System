@@ -7,6 +7,7 @@ import streamlit as st
 from dashboard.data import summary_csv
 from dashboard.ui import TEAL, ORANGE, show, title, metrics, download
 from src.data_processing.data_loader import PROJECT_ROOT
+from src.reports import SAMPLE, pdf_bytes
 
 EXPORTS = PROJECT_ROOT / "reports/exports"
 
@@ -61,12 +62,19 @@ def performance():
     st.caption("Internal validation only. The full sample was explored before splitting.")
 
 
+def report_source():
+    return SAMPLE if st.session_state.get("snapshot") is None else "Session upload"
+
+
 def reports(data):
     title("Reports", "Download snapshot summaries and original model evidence.")
     if data is not None:
         with st.container(border=True):
             st.subheader("Active snapshot")
             st.caption(f"All {len(data):,} records, without view filters.")
+            source = report_source()
+            download("Executive summary · PDF", pdf_bytes(data, source=source), "executive_summary.pdf")
+            download("HR analytics · PDF", pdf_bytes(data, source=source, detailed=True), "hr_analytics.pdf")
             download("Group summaries · CSV", summary_csv(data), "snapshot_summary.csv")
     st.subheader("Original IBM sample")
     st.caption("These files were generated in earlier phases and never change with an upload.")

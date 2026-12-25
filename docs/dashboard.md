@@ -30,6 +30,14 @@ py -3.12 -m venv .venv
 
 The local ZIP includes the fictional sample and fitted model. The Git repository omits datasets, generated exports and model binaries. For a fresh Git clone follow [EDA](eda.md), [training](model_training.md) and [evaluation](evaluation.md) to recreate them.
 
+## PDF reports
+
+Open **Reports** to download the one-page executive summary or three-page HR analytics report. Both use the whole active snapshot, including accepted rows from a fictional upload. The longer report adds job role, satisfaction, tenure, experience and monthly income. The original model results stay separate.
+
+For a subset, choose **Overview**, select a department and schedule, then click **Filtered summary · PDF**. The footer records your selection. Each group rate divides departures by the number of employees in that group. The overtime gap subtracts the rate without overtime from the rate with overtime. It is omitted if either group is missing.
+
+The dashboard builds PDFs in memory. To regenerate both sample files in `reports/exports` from the cleaned IBM CSV, run `.\.venv\Scripts\python.exe -m src.reports` from the project root.
+
 ## Scope
 
 Local portfolio demonstration for fictional data from the [IBM example](https://github.com/IBM/employee-attrition-aif360). The app binds to the loopback interface and has no sign-in or access controls. Keep it local. Do not use real personnel data or make employment decisions with these estimates. Only trusted local Joblib artifacts should be loaded. The app accepts CSV uploads only.
