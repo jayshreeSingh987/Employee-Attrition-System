@@ -1,0 +1,26 @@
+[server]
+address = "127.0.0.1"
+headless = true
+port = 8501
+maxUploadSize = 5
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#00796B"
+backgroundColor = "#F3F6F5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#143B38"
+borderColor = "#DBE6E3"
+
+[theme.sidebar]
+backgroundColor = "#102F30"
+secondaryBackgroundColor = "#204748"
+textColor = "#F4FBFA"
+primaryColor = "#92DFBD"
+borderColor = "#355959"
