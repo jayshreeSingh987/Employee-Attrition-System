@@ -16,7 +16,7 @@ Open [Canopy on this laptop](http://127.0.0.1:8501). Use the upper-left arrow to
 4. **Individual prediction** has four tabs for 27 inputs. Try Standard schedule and With overtime. The scores for those two fictional profiles are 4.84% and 22.91%. Changing one input illustrates model sensitivity only.
 5. **Batch prediction** accepts the 27-column template under examples/demo_profiles.csv. Uploads must exclude names, IDs, demographics and outcomes. CSV uploads are limited to 5 MB and 10,000 rows. A malformed prediction row stops that batch. Results follow input order.
 6. **Model performance** shows the original holdout results, even when using an uploaded snapshot. Switch cutoffs to compare recall and false alarms. The evaluated model missed 28 of 47 leavers. The lower 20% band is illustrative.
-7. **Reports** separates an active snapshot CSV from the original HTML and CSV evidence. Open downloaded HTML files locally.
+7. **Reports** offers two PDFs and a CSV for the active snapshot. Original HTML and CSV evidence stays separate.
 
 ## Setup on another Windows computer
 
@@ -24,11 +24,11 @@ Extract the entire local ZIP into a new directory, open that directory in VS Cod
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -c constraints-demo.txt
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-The local ZIP includes the fictional sample and fitted model. The Git repository omits datasets, generated exports and model binaries. For a fresh Git clone follow [EDA](eda.md), [training](model_training.md) and [evaluation](evaluation.md) to recreate them.
+The local demo ZIP includes the fictional sample and fitted model. For a Git clone or source-only ZIP, follow the [fresh checkout instructions](../README.md#fresh-checkout) before starting Streamlit.
 
 ## Phase 11 | Explain a prediction
 
