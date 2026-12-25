@@ -9,6 +9,7 @@ import sklearn
 from sklearn.linear_model import LogisticRegression
 
 from src.data_processing.features import FEATURES, build_model_pipeline
+from dashboard.explanations import profile_table
 from src.prediction.predict import DEMO, read_csv, unique_fields
 from src.prediction.predictor import (
     contributions, load_bundle, predict_batch, predict_one, risk_band, validate_profiles,
@@ -72,6 +73,18 @@ def test_explanations_reconstruct_probability(bundle):
     assert np.allclose(1 / (1 + np.exp(-base - terms.sum(axis=1))),
                        model.predict_proba(data)[:, 1])
     assert terms.iloc[0].drop("OverTime").equals(terms.iloc[1].drop("OverTime"))
+
+
+def test_profile_breakdown(bundle):
+    for profile in read_csv(DEMO.with_name("demo_profiles.csv")).to_dict("records"):
+        baseline, table = profile_table(profile, bundle)
+        effects = table["Log-odds change"]
+        assert len(table) == len(FEATURES) and table.Feature.is_unique
+        assert effects.abs().is_monotonic_decreasing
+        assert table.loc[table.Feature == "Overtime", "Input"].item() == profile["OverTime"]
+        result = predict_one(profile, bundle)
+        assert 1 / (1 + np.exp(-baseline - effects.sum())) == pytest.approx(result["probability"])
+        assert effects.iloc[0] == pytest.approx(result["log_odds_change_1"])
 
 
 def test_bad_csv_width(tmp_path):

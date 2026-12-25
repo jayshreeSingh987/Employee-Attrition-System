@@ -30,6 +30,16 @@ py -3.12 -m venv .venv
 
 The local ZIP includes the fictional sample and fitted model. The Git repository omits datasets, generated exports and model binaries. For a fresh Git clone follow [EDA](eda.md), [training](model_training.md) and [evaluation](evaluation.md) to recreate them.
 
+## Phase 11 | Explain a prediction
+
+In **Individual prediction**, select **Standard schedule** and scroll to **What shaped this score?** The eight bars show the largest changes by absolute size. Hover to see each input. Expand **Inspect all 27 contributions** to see the full table or download it as CSV. Under **Batch prediction**, use **Explain record number** to inspect a row in the original input order, starting at 1.
+
+Try switching from **Standard schedule** to **With overtime**. Only the overtime input differs between these built-in profiles. With the Phase 7 model, the score changes from 4.84% to 22.91%. This shows how the model responds to that input. It cannot predict what would happen if a real schedule changed.
+
+The reference uses training means for scaled fields and equal weights across learned categories for each categorical field. Each contribution is the fitted coefficient times the difference from that reference, summed over encoded columns belonging to the same input. Add the reference log-odds once to all 27 contributions, then apply the logistic function to recover the score. The CSV repeats the reference for convenience. Use its first value only.
+
+In **Model performance**, switch **Feature importance** between the top ten and all 27 fields. For each validation fold, the evaluation shuffles one field at a time and measures the drop in average precision. The bars show mean drops and the lines show variation across folds. Large drops indicate reliance on a feature across many examples. They give no direction for an individual prediction. Session uploads do not retrain the model or update this ranking.
+
 ## PDF reports
 
 Open **Reports** to download the one-page executive summary or three-page HR analytics report. Both use the whole active snapshot, including accepted rows from a fictional upload. The longer report adds job role, satisfaction, tenure, experience and monthly income. The original model results stay separate.

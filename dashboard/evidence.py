@@ -5,6 +5,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from dashboard.data import summary_csv
+from dashboard.explanations import global_view
 from dashboard.ui import TEAL, ORANGE, show, title, metrics, download
 from src.data_processing.data_loader import PROJECT_ROOT
 from src.reports import SAMPLE, pdf_bytes
@@ -51,10 +52,8 @@ def performance():
         show(fig, 216, dict(l=56,r=15,b=50,t=8))
         st.caption(f"ROC-AUC {info['roc_auc']:.3f} · Average precision {info['average_precision']:.3f}"
                    f" · Brier error {info['brier']:.3f}")
-    with st.expander("Explore feature importance and model comparison"):
-        imp = pd.read_csv(EXPORTS / "feature_importance.csv")
-        st.write("**Training folds** · Average precision lost when each feature was shuffled")
-        st.dataframe(imp, hide_index=True)
+    global_view(EXPORTS / "feature_importance.csv")
+    with st.expander("Explore model comparison"):
         scores = pd.read_csv(EXPORTS / "model_comparison.csv")
         st.write("**Cross-validation** · Mean training-fold results")
         st.dataframe(scores[["model","average_precision","roc_auc","accuracy","precision","recall","f1"]],

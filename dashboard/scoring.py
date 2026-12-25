@@ -1,10 +1,10 @@
 """Single and batch fictional profile scoring via the Phase 8 API."""
-import re
 
 import pandas as pd
 import streamlit as st
 
 from dashboard.data import parse_upload
+from dashboard.explanations import label, local_view
 from dashboard.ui import download, gauge, metrics, title
 from src.data_processing.data_loader import PROJECT_ROOT
 from src.data_processing.data_validator import LABELS, SCALES
@@ -36,10 +36,6 @@ def get_model():
         st.warning("The local model is missing. Run Phase 7 evaluation before scoring.")
         st.stop()
     return model_bundle(model.stat().st_mtime_ns)
-
-
-def label(field):
-    return re.sub(r"(?<!^)(?=[A-Z])", " ", field).replace("Over Time", "Overtime")
 
 
 def boundaries(bundle):
@@ -88,6 +84,7 @@ def single():
         st.caption("Positive values raise model log-odds relative to a synthetic reference. "
                    "These are not percentages or causes.")
         download("Download result", pd.DataFrame([result]), "profile_result.csv")
+    local_view(profile, bundle, result)
 
 
 def batch():
@@ -110,3 +107,5 @@ def batch():
     display["probability"] = display.probability.map("{:.2%}".format)
     st.dataframe(display, hide_index=True, width="stretch")
     download("Download all predictions", results, "predictions.csv")
+    record = st.number_input("Explain record number", min_value=1, max_value=len(results), step=1)
+    local_view(data.iloc[record-1].to_dict(), bundle, results.iloc[record-1])

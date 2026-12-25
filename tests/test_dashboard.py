@@ -93,11 +93,18 @@ def test_local_app_pages():
         if i == 3:
             app.selectbox[0].select("With overtime").run()
             assert any("Medium band" in m.value for m in app.markdown)
+            assert len(app.dataframe[-1].value) == 27
+            assert "Download contributions" in [b.label for b in app.get("download_button")]
         if i == 4:
             assert [m.value for m in app.metric] == ["3", "1", "1", "1"]
+            app.number_input[0].set_value(2).run()
+            terms = app.dataframe[-1].value
+            assert terms.loc[terms.Feature == "Overtime", "Input"].item() == "Yes"
         if i == 5:
             app.radio[0].set_value("Default threshold").run()
             assert app.metric[2].value == "31.91%"
+            app.radio[1].set_value("All 27").run()
+            assert "Download feature importance" in [b.label for b in app.get("download_button")]
         if i == 6:
             labels = [b.label for b in app.get("download_button")]
             assert {"Executive summary · PDF", "HR analytics · PDF"} <= set(labels)
